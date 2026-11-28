@@ -138,7 +138,6 @@ class NewsFeedCard extends StatelessWidget {
   }
 }
 
-// Enhancement 2: avatar for the profile image
 class _Avatar extends StatelessWidget {
   const _Avatar({required this.name, required this.radius, this.asset});
 
@@ -165,7 +164,6 @@ class _Avatar extends StatelessWidget {
   }
 }
 
-// Enhancement 1: post image with a placeholder fallback
 class _PostImage extends StatelessWidget {
   const _PostImage({this.asset});
 

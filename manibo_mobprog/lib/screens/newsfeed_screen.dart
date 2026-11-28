@@ -16,18 +16,19 @@ class NewsFeedScreen extends StatelessWidget {
         ),
         NewsFeedCard(
           userName: 'Roben Juanatas',
-          postContent: 'Kicking off the holiday season with ICpEP-NCR!',
+          postContent: "Let's Go Bulldogs!",
           numOfLikes: 200,
           hasImage: true,
           imageAsset: 'assets/images/sample_post.png',
           date: 'December 2',
         ),
-        // No imageAsset, so this one shows the Placeholder
         NewsFeedCard(
           userName: 'Jhecee Manibo',
           postContent: 'Lab Activity 1A done!',
           numOfLikes: 25,
           hasImage: true,
+          imageAsset: 'assets/images/my_photo.jpeg',
+          avatarAsset: 'assets/images/pfp.png',
           date: 'November 27',
         ),
       ],
