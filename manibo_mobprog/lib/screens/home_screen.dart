@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,6 +16,9 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  // Dynamic AppBar title: changes with the selected tab
+  final List<String> _titles = [APP_NAME, 'Notifications', 'Profile'];
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -23,14 +27,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isHome = _selectedIndex == 0;
+
     return Scaffold(
       appBar: AppBar(
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: 'facebook',
-          fontSize: 25.sp,
-          color: FB_PRIMARY,
+          text: _titles[_selectedIndex],
+          fontSize: isHome ? 25.sp : 20.sp,
+          color: isHome ? FB_PRIMARY : Colors.black,
+          fontWeight: isHome ? FontWeight.bold : FontWeight.w800,
           fontFamily: 'Klavika',
         ),
       ),
@@ -43,12 +50,29 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         children: <Widget>[
           const NewsFeedScreen(),
-          // Second page so the Notifications tab has somewhere to go
+          const NotificationScreen(),
           Center(
-            child: CustomText(
-              text: 'Notifications',
-              fontSize: 16.sp,
-              color: Colors.grey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  radius: 50.r,
+                  backgroundColor: FB_LIGHT_PRIMARY,
+                  backgroundImage: const AssetImage('assets/images/pfp.png'),
+                ),
+                SizedBox(height: 12.h),
+                CustomText(
+                  text: 'Jhecee Manibo',
+                  fontSize: 20.sp,
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
+                CustomText(
+                  text: 'NU Bulldog',
+                  fontSize: 13.sp,
+                  color: Colors.grey,
+                ),
+              ],
             ),
           ),
         ],
@@ -63,6 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
         currentIndex: _selectedIndex,
